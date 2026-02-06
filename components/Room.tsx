@@ -9,7 +9,7 @@ interface Player {
   isReady: boolean;
 }
 
-interface RoomLobbyProps {
+interface RoomProps {
   inviteCode: string;
   roomName: string;
   playerName: string;
@@ -18,7 +18,7 @@ interface RoomLobbyProps {
   onBack: () => void;
 }
 
-const RoomLobby: React.FC<RoomLobbyProps> = ({ inviteCode, roomName, playerName, isHost, onStart, onBack }) => {
+const Room: React.FC<RoomProps> = ({ inviteCode, roomName, playerName, isHost, onStart, onBack }) => {
   const [isReady, setIsReady] = useState(false);
   const [inputCode, setInputCode] = useState(isHost ? inviteCode : '');
   const [isVerified, setIsVerified] = useState(isHost);
@@ -231,7 +231,7 @@ const RoomLobby: React.FC<RoomLobbyProps> = ({ inviteCode, roomName, playerName,
               onClick={onBack}
               className="font-vcr text-sm text-retro-black opacity-40 hover:opacity-100 uppercase underline"
             >
-              EXIT ROOM
+              EXIT GAME ROOM
             </button>
           </div>
         </div>
@@ -240,4 +240,4 @@ const RoomLobby: React.FC<RoomLobbyProps> = ({ inviteCode, roomName, playerName,
   );
 };
 
-export default RoomLobby;
+export default Room;

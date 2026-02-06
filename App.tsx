@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import RetroButton from './components/RetroButton';
-import RoomLobby from './components/RoomLobby';
+import Room from './components/Room';
 import FloatingAssets from './components/FloatingAssets';
 import CategorySelection from './components/CategorySelection';
 import DomainVoting from './components/DomainVoting';
@@ -233,13 +233,13 @@ const App: React.FC = () => {
         )}
 
         {gameState === 'room' && (
-          <RoomLobby 
+          <Room 
             inviteCode={inviteCode} 
             roomName={roomName}
             playerName={playerName}
             isHost={pendingAction === 'create'}
             onStart={handleStartSelection}
-            onBack={handleFullReset}
+            onBack={handleBackToHome}
           />
         )}
 
